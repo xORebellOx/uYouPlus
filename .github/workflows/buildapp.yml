@@ -111,6 +111,8 @@ jobs:
 
       - name: Install Theos Jailed
         run: |
+          sed -i '' 's/--weak --no-strip-codesig/--weak --no-strip-codesig --all-yes/' ./theos-jailed/module/bin/ipa.sh
+          grep -q -- '--no-strip-codesig --all-yes' ./theos-jailed/module/bin/ipa.sh
           ./theos-jailed/install
         env:
           THEOS: ${{ github.workspace }}/theos
